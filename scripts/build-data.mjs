@@ -13,7 +13,7 @@ import { strFromU8, unzipSync } from "fflate";
 
 const OUT = new URL("../public/data/", import.meta.url);
 const MINETUR =
-  "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/";
+  "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/";
 const GEONAMES = "https://download.geonames.org/export/zip/ES.zip";
 const BOOSTSPACE = "https://aliciaruiz.boost.space/api/module/9/item";
 const BOOSTSPACE_SUPER = "https://aliciaruiz.boost.space/api/module/13/item";
@@ -40,7 +40,7 @@ const COMBUSTIBLES = {
 const num = (s) => (s ? Number(String(s).replace(",", ".")) : null);
 
 async function gasolineras() {
-  const r = await fetch(MINETUR, { headers: { Accept: "application/json", "User-Agent": UA } });
+  const r = await fetch(MINETUR, { headers: { Accept: "application/json" } });
   if (!r.ok) throw new Error(`Ministerio respondió ${r.status}`);
   const { Fecha, ListaEESSPrecio } = await r.json();
   const claves = Object.keys(COMBUSTIBLES);
